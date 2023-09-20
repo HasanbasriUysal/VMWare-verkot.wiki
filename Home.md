@@ -21,7 +21,7 @@ Esimerkkejä verkkopeitteistä
 172.16.184.250 | 255.255.0.0 | 16 |172.16 | 184.250 |65534
 10.54.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144 | 16 miljoonaa
 
-
+### Luokalliset ja luokattomat osoitteet
 
 Alunperin verkkopeittä ei tarvittu, vaan IP-osoitteen ensimmäisestä oktetista voitiin päätellä verkko- ja koneosien välinen raja. Kyseessä ovat ns. luokalliset osoitteet. 
 
@@ -31,4 +31,8 @@ Alunperin verkkopeittä ei tarvittu, vaan IP-osoitteen ensimmäisestä oktetista
 * D-luokka 224 - 239, ryhmälähetysosoitteet (multicast group)
 * E-luokka 240 - 255, kokeilut ja kehitysprojektit (experimental)
 
-> :) Ja ymmärsivät aikoinaan varata oman koneen sisäiseen liikenteeseen viimeisen A-luokan.Windows-koneiden reititystaulussa ohjataan kaikki 127-alkuisiin osoitteisiin liikenteen yhteen **loopback**-osoitteeseen `127.0.0.1` eli vedettiin 16 miljoonaa osoitetaa kankkulankaivoon.
+> 😄 Ja ymmärsivät aikoinaan varata oman koneen sisäiseen liikenteeseen viimeisen A-luokan.Windows-koneiden reititystaulussa ohjataan kaikki 127-alkuisiin osoitteisiin liikenteen yhteen **loopback**-osoitteeseen `127.0.0.1` eli vedettiin 16 miljoonaa osoitetaa kankkulankaivoon.
+
+Jos verkko- ja kone osan raja on muodostettu muuten kuin 8 bitin välein, kyseessä on luokaton osoite. Esimerkiksi voimme yhdistää kaksi peräkkäistä C-luokan osoitesarjaa yhdeksi n.500 koneen verkoksi muuttamalla maskia:
+
+Alkuperäiset C-luokat 192.168.2.0/24 ja 192.168.3.0/24 voidaan yhdistää verkoksi 192.168.2.0/23  Desimaalimaskiksi tulisi tässä tapauksessa 255.255.254.0 Verkon osoite olisi nyt 192.168.2.0 ja levitysosoite 192.168.3.255 Joissakin ohjelmistoissa ei kuitenkaan voi käyttää osoitteita 192.168.2.255 tai 192.168.3.0 vaikka ne ovat standardin mukaisesti toimivia osoitteita.
