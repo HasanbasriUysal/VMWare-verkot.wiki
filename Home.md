@@ -77,3 +77,19 @@ Lisää NAT:n toiminnasta löytyy [https://github.com/Raision-seudun-koulutuskun
 VMWare Workstation -ohjelman Edit-valikosta löytyvällä **Network Editor**-työkalulla kannatta muuttaa oman kotikoneen verkot samoiksi kuin koulussa. Silloin kopioidut virtuaalikoneet toimivat suoraan ilman asetusmuutoksia. Koulun verkot ilmenvät seuraavasta kuvasta:
 
 ![MicrosoftTeams-image](https://github.com/HasanbasriUysal/VMWare-verkot/assets/122529625/cb5af655-3c38-4aca-9ac3-4e515c2806b8)
+
+Asetusten muuttaminen vaatii pääkäyttöikeudet paikalliseen koneeseen.
+
+![MicrosoftTeams-image (1)](https://github.com/HasanbasriUysal/VMWare-verkot/assets/122529625/7afaf395-ebb9-46a7-9c78-7e4c27bc4b2a)
+
+Ikkunasta näkyvät käytössä olevat verkot:
+
+*VMNet0 Bridged: virtuaalikone liittyy suoraan oikeaan lähiverkkoon. Jos siinä on DHCP-palvelin virtuaalikone saa siltä asetukset.
+*VMNet1 HostOnly: virtuaalikoneet voivat liikennöidä keskenään sekä todellisen tietokoneen kanssa, ei internet-yhteyttä
+*VMNet8 NAT: Kuten edellinen, mutta internet-yhteys NAT-palvelimen kautta, mahdollista myös määritella staattisia asetuksia (port forwarding)
+
+![MicrosoftTeams-image (2)](https://github.com/HasanbasriUysal/VMWare-verkot/assets/122529625/59d38ac9-17aa-47eb-90c1-4cab61728f38)
+
+1.Avaa NAT asetukset
+2.Lisää staattinen NAT (port forwarding)
+3.Määrittele oikean koneen portti (host) ja virtuaalikoneen IP ja portti
