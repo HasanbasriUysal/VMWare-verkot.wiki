@@ -54,15 +54,15 @@ Esim. `/30` tai `255.255.255.252` maski on dotellisuusessa `11111111111111111111
 Yksityisiä (private, intranet) osoitteita ei omista kukaan, vaan kaikki halukkaat voivat käyttää niitä omien sisäisten verkkojensa laitteissa. Tästä syystä niillä ei voi suoraan käydä internet-liikennettä, vaan ne on vaihdettava NAT-palvelussa julkisiksi IP-osoitteiksi (public, internet). Julkiset IP-osoitteet on ostettava ja rekisteröitävä niitä käyttävälle organisaatiolle. Myös yksityishenkilö voi ostaa itselleen osoitteen. Käytännössä yksityishenkilö käyttää oman operaattorinsa julkista IP-osoitetta. Se voi olla muuttumaton (kiinteä, static) tai muuttuva (dynaaminen), jolloin se saadaan operaattorin DHCP-palvelimelta.
 
 Yksityiset osoitteet:
-* A-luokka 10.0.0.0/8 (1 kpl 16 miljoonaa konetta)
-* B-luokat 172.16.0.0/16 - 172.31.0.0/16 (16 kpl a 65 000 konetta) 
-* C-luokat 192.168.0.0/24 - 192.168.255.0/24 (256 kpl a 250 konetta)
+* A-luokka 10.0.0.0/8 (1 kpl à 16 miljoonaa konetta)
+* B-luokat 172.16.0.0/16 - 172.31.0.0/16 (16 kpl à 65 000 konetta) 
+* C-luokat 192.168.0.0/24 - 192.168.255.0/24 (256 kpl à 250 konetta)
 
 ### DNS-palvelin
 Domain Name Services on koko internetin kattava hajautettu tietokanta, josta löytyvät verkkojen ja koneiden nimet ja niitä vastaavat IP-osoitteet. Jokaisella internetiin näkyällä verkolla pitää olla DNS-palvelin, joka tuntee tämän verkon koneiden nimet ja IP-osoitteet. DNS-palvelimen ei tarvitse olla fyysiesti samassa verkossa, vaan sen voi ostaa palveluna omalta operaattorilta. Yleensä organisaatiot asentavat DNS-palvelimen myös sisäisiin verkkoihinsa, joiden ei haluta näkyvän internettiin. Tähän tarkoitukseen luodaan verkkotyyppi, joka ei sisälly internetin hierarkiaan, esim. `.intra` tai `.local`
 
 #### Domain-nimet
-Internetissä käytetään ns. hierarkkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin. Esim. `www.raseko.fi` DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (Suomalainen) verkko. Nimi voidaan muodostaa myös pidemmäksi esim. `www.europe.bigcompany.com`, jossa on mukana organisaatioyksikkö (OU) europe tai lyhyemmäksi esim. `www.fi`, jossa on vain organisaatio (www) ja verkon tyyppi.
+Internetissä käytetään ns. hierarkkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin. Esim. `www.raseko.fi` DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (Suomalainen) verkko. Nimi voidaan muodostaa myös pidemmäksi esim. `www.europe.bigcompany.com`, jossa on mukana organisaatioyksikkö (OU) europe tai lyhyemmäksi esim. `www.fi`, jossa on vain organisaatio (www) ja verkon tyyppi. Koneet rekisteröidään omaan DNS-palvelimen osoitetietueina (A-record IPv4:ssä AAAA-record IPv6:ssä) A-tietue näyttää seuraavalta `postgres1 IN A 192.168.196.10` tietue sijaitsee tietokannassa vyöhykkeessä (zone) `tivi20oa.intra` Tällä rakenteellä voidaan selvittää koneen `postgres.tivi20oa.intra` IP-osoite
 
 ### NAT-palvelin
 NAT-palvelin muuttaa lähiverkon sisällä käytettävät yksityiset IP-osoitteet julkisiksi IP-osoitteiksi silloin, kun lähiverkosta liikennöidään internetiin. Monissa organisaatioissa palvelua käytetään myös omien sisäisten lähiverkkojen välillä liikennöitäessä. Palvelua käytetään IPv4 osoitteiden kanssa, koska niitä ei riitä enää kaikille maailman internettiin liitetyille koneille. IPv6, jossa osoitteessa on 128 bittiä, ei käytä NAT-palvelua.
