@@ -90,6 +90,6 @@ Ikkunasta näkyvät käytössä olevat verkot:
 
 ![MicrosoftTeams-image (2)](https://github.com/HasanbasriUysal/VMWare-verkot/assets/122529625/59d38ac9-17aa-47eb-90c1-4cab61728f38)
 
-1.Avaa NAT asetukset
-2.Lisää staattinen NAT (port forwarding)
-3.Määrittele oikean koneen portti (host) ja virtuaalikoneen IP ja portti
+1. Avaa NAT asetukset
+2. Lisää staattinen NAT (port forwarding)
+3. Määrittele oikean koneen portti (host) ja virtuaalikoneen IP ja portti
