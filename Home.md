@@ -11,6 +11,15 @@ DHCP (Dynamic Host Configuration Protocol) on palvelu ja protokolla määritys s
 
 Nykyisin ei ole tarvetta jakaa verkko- ja koneosaa pisteen kohdalta (8 bitin välein), vaan jakaminen voidaan tehdä vapaasti välillä 2 - 30 bittiä. Tällöin phutaan ns. CIDR-merkinnästä (Classless Inter Domain Routing) tai luokattomista IP-osoitteista. Maski määritellään verkko-osaan kuuluvien bittien määrän perusteella, vertuaalikoneemme tapaukssa se olisi `192.168.196.128/24`
 
+DHCP-palvelin antaa koneille, joilla ei ole kiinteästi määriteltyjä IP-asetuksia, tarvittavat tiedot lähiverkko- ja internetliikennettä varten. Perustiedot ovat:
+
+IP-osoite
+siihen liittyvä verkkopeite
+lähimmän reitittimen (default gateway, oletusyhdyskäytävä), jonka kautta pääsee omasta lähiverkosta ulos, IP-osoite
+nimipalvelimen (DNS), josta saadaan tieto kohdekoneen nimeä vastaavasta IP-osoitteesta, IP-osoite
+muita tietoja, kuten toimialueen (domain) nimen ja asetusten maksimikäyttöajan
+DHCP-palvelin antaa asetukset aina määräajaksi käyttöön. Kun puolet määräajasta on kulunut, DHCP-asiakas pyytää jatkoaikaa. Jos palvelimen asetuksia ei ole muutettu, se myöntää lisää käyttöaikaa. Jos muutoksia on tehty, asiakas joutuu pyytämään itselleen uudet asetukset.
+
 ### IP-osoittet ja verkkopeitteet
 
 Esimerkkejä verkkopeitteistä
